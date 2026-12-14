@@ -31,19 +31,19 @@ main:
     push rbp
     mov rbp, rsp
 
-    ; Fill the high bits with zeros when loading the byte and word.
+    
     movzx rax, byte [byte_value]
     mov [byte_copy], rax
     movzx rcx, word [word_value]
     mov [word_copy], rcx
 
-    ; A write to EDX also clears the upper 32 bits of RDX.
+    
     mov edx, [dword_value]
     mov [dword_copy], rdx
     mov r8, [qword_value]
     mov [qword_copy], r8
 
-    ; Keep both inputs so each calculation can start with the same numbers.
+    
     mov r9, [first_number]
     mov [first_copy], r9
     mov r10, [second_number]
@@ -61,14 +61,14 @@ main:
     imul rax, r10
     mov [product_result], rax
 
-    ; DIV reads RDX:RAX and returns the quotient in RAX, remainder in RDX.
+    
     mov rax, r9
     xor edx, edx
     div r10
     mov [quotient_result], rax
     mov [remainder_result], rdx
 
-    ; ADD also works with the two's-complement value stored in signed_number.
+    
     mov rax, [signed_number]
     add rax, r10
     mov [signed_sum_result], rax
